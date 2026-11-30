@@ -1777,12 +1777,14 @@
       aspect-ratio: 16 / 9;
       border-radius: 18px;
       overflow: hidden;
-      background: #0a0908;
+      /* The poster paints instantly so the frame is never an empty black box
+         while the 18MB reel is still arriving; the film fades in over it. */
+      background: #0a0908 url("./intro-poster-v6.jpg") center / cover no-repeat;
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 48px 90px -44px rgba(0, 0, 0, 0.95), 0 2px 10px rgba(0, 0, 0, 0.4);
     }
-    /* The film stays invisible over the poster until it can actually play,
-       so the frame never shows a black box or a half-loaded frame. */
+    /* The film stays transparent over the poster layer until it can actually
+       play, so the frame never shows a black box or a half-loaded frame. */
     .cinema-hero__film {
       position: absolute;
       inset: 0;
