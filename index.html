@@ -1622,8 +1622,10 @@
 
   <style>
     /* =========================================================
-       00. CINEMA HERO — full-bleed looping studio film
-       (Scrolltide "Aurora" video-hero pattern)
+       00. CINEMA HERO — the studio showreel in a screening frame
+       (Scrolltide video-hero pattern, "Visor" 16:9 frame variant:
+        the reel is a designed showreel, so it is framed rather than
+        used as a background behind the copy)
        ========================================================= */
     body { padding-top: 0; }
     html { scroll-behavior: smooth; }
@@ -1636,74 +1638,43 @@
       align-self: stretch;
       margin-left: -16px;
       margin-right: -16px;
-      display: flex;
-      align-items: flex-end;
-      min-height: 100vh;
-      min-height: 100svh;
       overflow: hidden;
-      background: #0c0b0a;
-      isolation: isolate;
-    }
-
-    /* The film stays invisible over the poster until it can actually play,
-       so the first paint is the title card, never a black box or a
-       half-loaded frame. */
-    .cinema-hero__film {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 40%;
-      opacity: 0;
-      filter: saturate(0.62) contrast(1.06) brightness(0.9);
-      transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-      pointer-events: none;
-    }
-    .cinema-hero__film.is-ready { opacity: 1; }
-
-    /* Gradient only where the copy sits — top for the floating header,
-       bottom-left for the studio copy. Never a flat dark wash. */
-    .cinema-hero__scrim {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
+      color: #ffffff;
       background:
-        linear-gradient(180deg, rgba(9, 8, 7, 0.62) 0%, rgba(9, 8, 7, 0.24) 24%, rgba(9, 8, 7, 0.04) 46%, rgba(9, 8, 7, 0.56) 76%, rgba(9, 8, 7, 0.9) 100%),
-        radial-gradient(115% 95% at 2% 100%, rgba(7, 6, 5, 0.7) 0%, rgba(7, 6, 5, 0) 62%);
+        radial-gradient(85% 70% at 84% 20%, rgba(122, 100, 78, 0.2) 0%, rgba(122, 100, 78, 0) 62%),
+        radial-gradient(70% 60% at 6% 100%, rgba(86, 78, 68, 0.24) 0%, rgba(86, 78, 68, 0) 60%),
+        #131211;
     }
 
     .cinema-hero__inner {
-      position: relative;
-      z-index: 2;
       width: 100%;
       max-width: 1160px;
       margin: 0 auto;
-      padding: 120px 24px 84px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 40px;
-      color: #ffffff;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 112px 24px 76px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+      align-items: center;
+      gap: 56px;
     }
 
-    .cinema-hero__copy { max-width: 680px; }
+    .cinema-hero__copy { max-width: 520px; }
 
     .cinema-hero__eyebrow {
       font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.28em;
-      color: rgba(255, 255, 255, 0.66);
+      color: rgba(255, 255, 255, 0.56);
       margin-bottom: 20px;
     }
 
     .cinema-hero__title {
-      font-size: clamp(27px, 3.9vw, 46px);
+      font-size: clamp(28px, 3.1vw, 42px);
       line-height: 1.3;
       font-weight: 800;
       letter-spacing: -0.025em;
       color: #fbfaf7;
-      text-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
       word-break: keep-all;
       overflow-wrap: break-word;
     }
@@ -1712,14 +1683,13 @@
 
     .cinema-hero__sub {
       margin-top: 18px;
-      max-width: 560px;
-      font-size: clamp(12.5px, 1.02vw, 14.5px);
+      font-size: 13.5px;
       line-height: 1.75;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.66);
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    .cinema-hero__sub strong { color: #fbfaf7; font-weight: 800; }
+    .cinema-hero__sub strong { color: #f2f0eb; font-weight: 800; }
 
     .cinema-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
     .hero-btn {
@@ -1739,57 +1709,95 @@
     .hero-btn--solid {
       background: #f7f6f2;
       color: #1c1a18;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.7);
     }
     .hero-btn--solid:hover { background: #ffffff; transform: translateY(-1px); }
     .hero-btn--ghost {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.06);
       color: #f2f0eb;
-      border-color: rgba(255, 255, 255, 0.3);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
+      border-color: rgba(255, 255, 255, 0.26);
     }
-    .hero-btn--ghost:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); }
+    .hero-btn--ghost:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.46); }
 
     .cinema-hero__scroll {
       display: inline-flex;
-      flex-direction: column;
       align-items: center;
       gap: 12px;
+      margin-top: 38px;
       text-decoration: none;
-      flex-shrink: 0;
-      padding-bottom: 6px;
-    }
-    .cinema-hero__scroll-label {
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.3em;
-      color: rgba(255, 255, 255, 0.55);
     }
     .cinema-hero__scroll-line {
       position: relative;
-      width: 1px;
-      height: 54px;
+      width: 46px;
+      height: 1px;
       overflow: hidden;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.2);
     }
     .cinema-hero__scroll-line::after {
       content: "";
       position: absolute;
-      left: 0;
-      top: -40%;
-      width: 1px;
-      height: 40%;
+      top: 0;
+      left: -40%;
+      width: 40%;
+      height: 1px;
       background: rgba(255, 255, 255, 0.85);
       animation: heroScrollHint 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
+    .cinema-hero__scroll-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      color: rgba(255, 255, 255, 0.5);
+    }
     @keyframes heroScrollHint {
-      0% { transform: translateY(0); opacity: 0; }
+      0% { transform: translateX(0); opacity: 0; }
       25% { opacity: 1; }
-      100% { transform: translateY(140px); opacity: 0; }
+      100% { transform: translateX(115px); opacity: 0; }
     }
 
-    /* Top bar floats over the film, then settles into a frosted light bar
+    /* The screening frame: the reel keeps its own typography intact. */
+    .cinema-hero__stage-wrap {
+      margin: 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cinema-hero__stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0a0908;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 48px 90px -44px rgba(0, 0, 0, 0.95), 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+    /* The film stays invisible over the poster until it can actually play,
+       so the frame never shows a black box or a half-loaded frame. */
+    .cinema-hero__film {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      filter: saturate(0.92) contrast(1.02);
+      transition: opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cinema-hero__film.is-ready { opacity: 1; }
+
+    .cinema-hero__stage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Top bar floats over the dark hero, then settles into a frosted bar
        over the paper-coloured page. */
     .top-bar {
       position: fixed;
@@ -1813,15 +1821,15 @@
     }
     .top-bar.is-over-hero .brand-mini-tag {
       color: #f7f6f2;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       -webkit-backdrop-filter: blur(10px);
       backdrop-filter: blur(10px);
       padding: 6px 13px 6px 9px;
       border-radius: var(--radius-pill);
     }
     .top-bar.is-over-hero .lang-switcher {
-      background: rgba(18, 17, 16, 0.32);
+      background: rgba(18, 17, 16, 0.34);
       border-color: rgba(255, 255, 255, 0.22);
       box-shadow: none;
     }
@@ -1833,25 +1841,32 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
     }
     .top-bar.is-over-hero .brand-pill {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
       color: #f2f0eb;
     }
 
-    @media (max-width: 860px) {
-      .cinema-hero__inner { padding: 104px 20px 64px; }
+    @media (max-width: 1024px) {
+      .cinema-hero__inner {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        min-height: 0;
+        padding: 104px 20px 60px;
+        gap: 40px;
+      }
       .cinema-hero__copy { max-width: 100%; }
       .cinema-hero__scroll { display: none; }
-      .cinema-hero__sub { font-size: 13px; }
+      .cinema-hero__title { font-size: clamp(26px, 5.4vw, 36px); }
     }
 
     @media (max-width: 520px) {
-      .cinema-hero__inner { padding: 92px 18px 56px; }
+      .cinema-hero__inner { padding: 92px 18px 52px; gap: 32px; }
       .cinema-hero__title { font-size: 25px; line-height: 1.34; }
       .cinema-hero__eyebrow { font-size: 9.5px; letter-spacing: 0.22em; margin-bottom: 16px; }
       .cinema-hero__sub { margin-top: 14px; font-size: 12.5px; line-height: 1.72; }
       .cinema-hero__actions { margin-top: 22px; gap: 8px; }
       .hero-btn { padding: 11px 18px; font-size: 12px; }
+      .cinema-hero__stage { border-radius: 14px; }
       .container { margin-top: 28px; }
     }
 
@@ -1909,23 +1924,8 @@
     <div class="bokeh-particle bp-5"></div>
   </div>
 
-  <!-- 00. Cinema Hero — full-bleed looping studio film -->
+  <!-- 00. Cinema Hero — the studio showreel in a 16:9 screening frame -->
   <section class="cinema-hero" id="hero" aria-labelledby="i18n-hero-title">
-    <video
-      class="cinema-hero__film"
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="metadata"
-      poster="./intro-poster-v6.jpg"
-      aria-hidden="true"
-      tabindex="-1"
-    >
-      <source src="./synthlayered-intro-v6.mp4" type="video/mp4" />
-    </video>
-    <div class="cinema-hero__scrim" aria-hidden="true"></div>
-
     <div class="cinema-hero__inner">
       <div class="cinema-hero__copy">
         <p class="cinema-hero__eyebrow" id="i18n-hero-eyebrow">🎬 SHOWREEL 2026 · SEOUL</p>
@@ -1935,11 +1935,33 @@
           <a class="hero-btn hero-btn--solid" href="#showcase" id="i18n-hero-cta1">🏆 공모전 수상작 보기</a>
           <a class="hero-btn hero-btn--ghost" href="#works" id="i18n-hero-cta2">대표작 전체 보기</a>
         </div>
+        <a class="cinema-hero__scroll" href="#showcase" aria-label="Skip to the showcase">
+          <span class="cinema-hero__scroll-line" aria-hidden="true"></span>
+          <span class="cinema-hero__scroll-label" id="i18n-hero-scroll">스크롤</span>
+        </a>
       </div>
-      <a class="cinema-hero__scroll" href="#showcase" aria-label="Skip to the showcase">
-        <span class="cinema-hero__scroll-label" id="i18n-hero-scroll">SCROLL</span>
-        <span class="cinema-hero__scroll-line" aria-hidden="true"></span>
-      </a>
+
+      <figure class="cinema-hero__stage-wrap">
+        <div class="cinema-hero__stage">
+          <video
+            class="cinema-hero__film"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="./intro-poster-v6.jpg"
+            aria-hidden="true"
+            tabindex="-1"
+          >
+            <source src="./synthlayered-intro-v6.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption class="cinema-hero__stage-meta">
+          <span>SHOWREEL 2026</span>
+          <span>00:19 · LOOP</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
