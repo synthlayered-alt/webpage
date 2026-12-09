@@ -734,11 +734,40 @@
       }
     }
 
-    .showcase-desktop-grid {
+    /* Dual showcase — commercial column (left) + original drama column (right).
+       Mobile stacks them in reading order; desktop splits them into two even columns. */
+    .showcase-dual {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 22px;
       width: 100%;
+    }
+    .showcase-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .showcase-panel + .showcase-panel {
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+    }
+    .showcase-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 10px;
+      flex-wrap: wrap;
+      min-height: 30px;
+    }
+    .showcase-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     /* Showcase slide switcher (신작 트레일러 ↔ 전편 몰아보기) */
@@ -778,7 +807,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 8px 10px;
+      flex-wrap: wrap;
     }
     .video-title-row {
       display: flex;
@@ -1538,35 +1568,78 @@
         font-size: 13px;
       }
 
-      /* 03. Featured Video Showcase Desktop Split Theater */
+      /* 03. Featured Video Showcase — desktop dual theater (commercial | drama) */
       .featured-video-card {
         padding: 28px 32px;
       }
-      .showcase-desktop-grid {
+      .showcase-dual {
         display: grid;
-        grid-template-columns: 1.28fr 1fr;
-        gap: 32px;
-        align-items: center;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0;
+        align-items: start;
+      }
+      .showcase-panel {
+        gap: 13px;
+      }
+      .showcase-panel + .showcase-panel {
+        border-top: 0;
+        padding-top: 0;
+      }
+      .showcase-panel--award {
+        padding-right: 26px;
+        border-right: 1px solid var(--border-color);
+      }
+      .showcase-panel--drama {
+        padding-left: 26px;
+      }
+      .showcase-panel-head {
+        min-height: 32px;
       }
       .showcase-info-column {
-        justify-content: center;
-        gap: 14px;
+        justify-content: flex-start;
+        gap: 12px;
       }
       .showcase-series-title {
-        font-size: 18px;
-        line-height: 1.35;
+        font-size: 16.5px;
+        line-height: 1.4;
       }
       .showcase-series-desc {
-        font-size: 13.5px;
+        font-size: 12.5px;
         line-height: 1.55;
       }
       .showcase-action-grid {
-        margin-top: 6px;
-        gap: 8px;
+        margin-top: 2px;
+        gap: 7px;
       }
       .showcase-action-btn {
-        padding: 10px 16px;
-        font-size: 13px;
+        padding: 9px 12px;
+        font-size: 12px;
+      }
+      /* The drama side carries nine episodes, so its list becomes a compact
+         scroll pane — both columns then end at almost the same height. */
+      .showcase-panel--drama .showcase-action-grid {
+        max-height: 202px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-right: 5px;
+        scrollbar-width: thin;
+        scrollbar-color: #d6d1c8 transparent;
+      }
+      .showcase-panel--drama .showcase-action-grid::-webkit-scrollbar {
+        width: 4px;
+      }
+      .showcase-panel--drama .showcase-action-grid::-webkit-scrollbar-thumb {
+        background: #d6d1c8;
+        border-radius: 99px;
+      }
+      .showcase-action-grid.is-scrollable {
+        -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 13px), rgba(0, 0, 0, 0.12) 100%);
+        mask-image: linear-gradient(180deg, #000 calc(100% - 13px), rgba(0, 0, 0, 0.12) 100%);
+      }
+      .showcase-action-grid:focus-visible {
+        outline: 2px solid var(--accent-primary);
+        outline-offset: 3px;
+        border-radius: 10px;
       }
 
       /* 04. Official Channels Desktop 2x2 Grid */
@@ -1943,7 +2016,7 @@
         <h1 class="cinema-hero__title" id="i18n-hero-title">기술이 평준화된 시대,<br />연출이 곧 기획입니다.</h1>
         <p class="cinema-hero__sub" id="i18n-hero-sub">상업 AI 영상 프로덕션 <strong>SYNTH LAYERED</strong>와 오리지널 시네마 레이블 <strong>Layered Pictures</strong>. 브랜드 필름부터 오리지널 드라마, 버추얼 배우 <strong>윤서하</strong>까지 직접 연출합니다.</p>
         <div class="cinema-hero__actions">
-          <a class="hero-btn hero-btn--solid" href="#showcase" id="i18n-hero-cta1">🏆 공모전 수상작 보기</a>
+          <a class="hero-btn hero-btn--solid" href="#showcase" id="i18n-hero-cta1">🎬 광고 · 드라마 대표작 보기</a>
           <a class="hero-btn hero-btn--ghost" href="#works" id="i18n-hero-cta2">대표작 전체 보기</a>
         </div>
         <a class="cinema-hero__scroll" href="#showcase" aria-label="Skip to the showcase">
@@ -2045,58 +2118,131 @@
       </div>
     </div>
 
-    <!-- 03. Featured Video Showcase (공모전 수상작 / 신작 시리즈 / 전편 몰아보기 슬라이드) -->
+    <!-- 03. Featured Video Showcase — dual theater (left: commercial / award films · right: original drama) -->
     <div class="featured-video-card" id="showcase">
-      <div class="showcase-switch">
-        <button type="button" class="showcase-tab active" data-slide="award" onclick="setShowcase('award')" id="i18n-sc-tab-award">🏆 공모전 수상작</button>
-        <button type="button" class="showcase-tab" data-slide="new" onclick="setShowcase('new')" id="i18n-sc-tab-new">🎬 신작 시리즈</button>
-        <button type="button" class="showcase-tab" data-slide="series" onclick="setShowcase('series')" id="i18n-sc-tab-series">🍿 전편 몰아보기</button>
-      </div>
-      <div class="showcase-desktop-grid">
-        
-        <!-- Left: 16:9 Video Player Container -->
-        <a class="video-container" id="showcaseVideo" href="https://www.youtube.com/watch?v=v4qEeDxHrj0" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/v4qEeDxHrj0/maxresdefault.jpg');">
-          <div class="video-center-content">
-            <div class="play-btn-circle">▶</div>
-            <div class="play-hint-badge" id="showcaseHint">🏆 공모전 대상 수상작(0:55) 감상하기</div>
-          </div>
-        </a>
+      <div class="showcase-dual">
 
-        <!-- Right: Showcase Info & Episode Navigation Pane -->
-        <div class="showcase-info-column">
-          <div class="video-header">
-            <div class="video-title-row">
-              <span id="showcaseIcon">🏆</span>
-              <span id="showcaseHeader">공모전 대상 수상작</span>
+        <!-- LEFT COLUMN — Commercial / Award brand films -->
+        <section class="showcase-panel showcase-panel--award" id="scPanelAward">
+          <div class="showcase-panel-head">
+            <span class="showcase-eyebrow" id="i18n-sc-eyebrow-award">🏆 광고 · 브랜드 필름</span>
+          </div>
+
+          <a class="video-container js-sc-video" href="https://www.youtube.com/watch?v=v4qEeDxHrj0" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/v4qEeDxHrj0/maxresdefault.jpg');">
+            <div class="video-center-content">
+              <div class="play-btn-circle">▶</div>
+              <div class="play-hint-badge js-sc-hint">🏆 공모전 대상 수상작(0:55) 감상하기</div>
             </div>
-            <div class="video-live-pill" id="showcaseLive">
-              <span>●</span> GRAND PRIX · 2X WINNER
+          </a>
+
+          <div class="showcase-info-column">
+            <div class="video-header">
+              <div class="video-title-row">
+                <span class="js-sc-icon">🏆</span>
+                <span class="js-sc-header">공모전 대상 수상작</span>
+              </div>
+              <div class="video-live-pill js-sc-live"><span>●</span> GRAND PRIX · 2X WINNER</div>
+            </div>
+
+            <div class="showcase-series-title js-sc-title">
+              <strong>[대상] 퀴즈노스: 바삭하게 구워진, 우리의 여름날</strong> · 제4회 퀴즈노스 AI 영상 챌린지 대상 수상작
+            </div>
+
+            <div class="showcase-series-desc js-sc-desc">
+              2026 공모전 대상 2관왕 — 제4회 퀴즈노스 AI 영상 챌린지 대상 〈바삭하게 구워진, 우리의 여름날〉과 제2회 OMBF 오븐마루치킨 영상공모전 대상 〈튀기지 않아도 치명적인 맛〉. 맛과 온도를 시네마틱 미장센으로 옮긴 브랜드 필름.
+            </div>
+
+            <div class="showcase-action-grid js-sc-actions">
+              <a href="https://www.youtube.com/watch?v=v4qEeDxHrj0" target="_blank" rel="noopener" class="showcase-action-btn btn-featured">
+                <span>🏆 [대상] 퀴즈노스 · 바삭하게 구워진, 우리의 여름날</span>
+                <span>0:55 ↗</span>
+              </a>
+              <a href="https://www.youtube.com/watch?v=4kzViiPKaH0" target="_blank" rel="noopener" class="showcase-action-btn">
+                <span>🏆 [대상] 오븐마루 · 튀기지 않아도 치명적인 맛</span>
+                <span>0:48 ↗</span>
+              </a>
+              <a href="https://www.youtube.com/watch?v=nqsKQz4Gq44" target="_blank" rel="noopener" class="showcase-action-btn">
+                <span>🏆 햇반 30주년 AI 공모전 · 시작이 반이라면</span>
+                <span>0:58 ↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT COLUMN — Original drama (new series ↔ full series) -->
+        <section class="showcase-panel showcase-panel--drama" id="scPanelDrama">
+          <div class="showcase-panel-head">
+            <span class="showcase-eyebrow" id="i18n-sc-eyebrow-drama">📺 오리지널 드라마</span>
+            <div class="showcase-switch">
+              <button type="button" class="showcase-tab active" data-slide="new" onclick="setShowcase('new')" id="i18n-sc-tab-new">🎬 신작 시리즈</button>
+              <button type="button" class="showcase-tab" data-slide="series" onclick="setShowcase('series')" id="i18n-sc-tab-series">🍿 전편 몰아보기</button>
             </div>
           </div>
 
-          <div class="showcase-series-title" id="showcaseTitle">
-            <strong>[대상] 퀴즈노스: 바삭하게 구워진, 우리의 여름날</strong> · 제4회 퀴즈노스 AI 영상 챌린지 대상 수상작
-          </div>
+          <a class="video-container js-sc-video" href="https://www.youtube.com/watch?v=RY0kXog-YR4" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/RY0kXog-YR4/maxresdefault.jpg');">
+            <div class="video-center-content">
+              <div class="play-btn-circle">▶</div>
+              <div class="play-hint-badge js-sc-hint">📺 폭군의 처형식 D-30 · Chapter 1 몰아보기(17:32) 감상하기</div>
+            </div>
+          </a>
 
-          <div class="showcase-series-desc" id="showcaseDesc">
-            2026 공모전 대상 2관왕 — 제4회 퀴즈노스 AI 영상 챌린지 대상 〈바삭하게 구워진, 우리의 여름날〉과 제2회 OMBF 오븐마루치킨 영상공모전 대상 〈튀기지 않아도 치명적인 맛〉. 맛과 온도를 시네마틱 미장센으로 옮긴 브랜드 필름.
-          </div>
+          <div class="showcase-info-column">
+            <div class="video-header">
+              <div class="video-title-row">
+                <span class="js-sc-icon">📺</span>
+                <span class="js-sc-header">신작 드라마 · Chapter 1 완결</span>
+              </div>
+              <div class="video-live-pill js-sc-live"><span>●</span> NEW · 폭군의 처형식 D-30 · Chapter 1 · 17:32</div>
+            </div>
 
-          <div class="showcase-action-grid" id="showcaseActions">
-            <a href="https://www.youtube.com/watch?v=v4qEeDxHrj0" target="_blank" rel="noopener" class="showcase-action-btn btn-featured">
-              <span>🏆 [대상] 퀴즈노스 · 바삭하게 구워진, 우리의 여름날</span>
-              <span>0:55 ↗</span>
-            </a>
-            <a href="https://www.youtube.com/watch?v=4kzViiPKaH0" target="_blank" rel="noopener" class="showcase-action-btn">
-              <span>🏆 [대상] 오븐마루 · 튀기지 않아도 치명적인 맛</span>
-              <span>0:48 ↗</span>
-            </a>
-            <a href="https://www.youtube.com/watch?v=nqsKQz4Gq44" target="_blank" rel="noopener" class="showcase-action-btn">
-              <span>🏆 햇반 30주년 AI 공모전 · 시작이 반이라면</span>
-              <span>0:58 ↗</span>
-            </a>
+            <div class="showcase-series-title js-sc-title">
+              <strong>[Chapter 1 몰아보기] 폭군의 처형식 D-30, 반역의 공작과 계약했다</strong> · 1화 Part 1~3 완결
+            </div>
+
+            <div class="showcase-series-desc js-sc-desc">
+              황태자의 신용을 동결하고 가짜 성녀의 티아라를 제국 관보에 올린 여인 — 〈폭군의 처형식 D-30〉 1화 Part 1~3을 한 편으로 이은 Chapter 1 몰아보기(17분 32초). 같은 세계관의 〈성수동 302호〉도 EP.01부터 최신 EP.05까지 다섯 편 모두 공개 중입니다.
+            </div>
+
+            <div class="showcase-action-grid js-sc-actions">
+              <a href="https://www.youtube.com/watch?v=RY0kXog-YR4" target="_blank" rel="noopener" class="showcase-action-btn btn-featured">
+                <span>📺 폭군의 처형식 D-30 · Chapter 1 몰아보기</span>
+                <span>17:32 ↗</span>
+              </a>
+              <a href="https://www.youtube.com/watch?v=XC-M0Uw-hfw" target="_blank" rel="noopener" class="showcase-action-btn">
+                <span>📺 폭군의 처형식 D-30 · 1화 Part 1</span>
+                <span>7:44 ↗</span>
+              </a>
+              <a href="https://www.youtube.com/watch?v=SE1OfdLGQJs" target="_blank" rel="noopener" class="showcase-action-btn">
+                <span>📺 폭군의 처형식 D-30 · 1화 Part 2</span>
+                <span>7:01 ↗</span>
+              </a>
+              <a href="https://www.youtube.com/watch?v=uB380ukpqTY" target="_blank" rel="noopener" class="showcase-action-btn">
+                <span>📺 폭군의 처형식 D-30 · 1화 Part 3</span>
+                <span>2:48 ↗</span>
+              </a>
+              <a href="https://www.youtube.com/watch?v=frhBb_gpGr8" target="_blank" rel="noopener" class="showcase-action-btn">
+                <span>🎬 EP.05 정전된 밤, 안경 벗은 극T가 숨겨온 ‘월세 45만 원’의 진짜 비밀</span>
+                <span>4:47 ↗</span>
+              </a>
+              <a href="https://www.youtube.com/watch?v=V7BH6YyPNQU" target="_blank" rel="noopener" class="showcase-action-btn">
+                <span>🎬 EP.04 아무도 나쁘지 않아 더 먹먹한 날</span>
+                <span>2:57 ↗</span>
+              </a>
+              <a href="https://www.youtube.com/watch?v=-EbmjjsRJRg" target="_blank" rel="noopener" class="showcase-action-btn">
+                <span>🎬 EP.03 택배 7상자 속 48만 원 의료기기?!</span>
+                <span>1:55 ↗</span>
+              </a>
+              <a href="https://www.youtube.com/watch?v=gYBq9hWslsk" target="_blank" rel="noopener" class="showcase-action-btn">
+                <span>🎬 EP.02 내복 입으라던 룸메 방을 열었더니</span>
+                <span>1:55 ↗</span>
+              </a>
+              <a href="https://www.youtube.com/watch?v=1tZhbeRB5Rg" target="_blank" rel="noopener" class="showcase-action-btn">
+                <span>🎬 EP.01 내 한정판 라면 누가 먹었어?!</span>
+                <span>1:51 ↗</span>
+              </a>
+            </div>
           </div>
-        </div>
+        </section>
 
       </div>
     </div>
@@ -2582,10 +2728,12 @@
         'i18n-sc-tab-award': '🏆 공모전 수상작',
         'i18n-sc-tab-new': '🎬 신작 시리즈',
         'i18n-sc-tab-series': '🍿 전편 몰아보기',
+        'i18n-sc-eyebrow-award': '🏆 광고 · 브랜드 필름',
+        'i18n-sc-eyebrow-drama': '📺 오리지널 드라마',
         'i18n-hero-eyebrow': 'SHOWREEL 2026 · SEOUL',
         'i18n-hero-title': '기술이 평준화된 시대,<br/>연출이 곧 기획입니다.',
         'i18n-hero-sub': '상업 AI 영상 프로덕션 <strong>SYNTH LAYERED</strong>와 오리지널 시네마 레이블 <strong>Layered Pictures</strong>. 브랜드 필름부터 오리지널 드라마, 버추얼 배우 <strong>윤서하</strong>까지 직접 연출합니다.',
-        'i18n-hero-cta1': '🏆 공모전 수상작 보기',
+        'i18n-hero-cta1': '🎬 광고 · 드라마 대표작 보기',
         'i18n-hero-cta2': '대표작 전체 보기',
         'i18n-hero-scroll': '스크롤',
         'i18n-channels-label': '<span>🌟</span> 공식 채널 바로가기',
@@ -2651,10 +2799,12 @@
         'i18n-sc-tab-award': '🏆 Award Winners',
         'i18n-sc-tab-new': '🎬 New Series',
         'i18n-sc-tab-series': '🍿 Full Series',
+        'i18n-sc-eyebrow-award': '🏆 Commercial · Brand Film',
+        'i18n-sc-eyebrow-drama': '📺 Original Drama',
         'i18n-hero-eyebrow': 'SHOWREEL 2026 · SEOUL',
         'i18n-hero-title': 'Technology is level.<br/>Direction is the idea.',
         'i18n-hero-sub': 'Commercial AI film studio <strong>SYNTH LAYERED</strong> and original cinema label <strong>Layered Pictures</strong> — brand films, original drama and the virtual actor <strong>Yoon Seoha</strong>, all directed in-house.',
-        'i18n-hero-cta1': '🏆 See the Grand Prix film',
+        'i18n-hero-cta1': '🎬 Watch Featured Ad & Drama',
         'i18n-hero-cta2': 'Browse all works',
         'i18n-hero-scroll': 'SCROLL',
         'i18n-channels-label': '<span>🌟</span> Official Channels',
@@ -2720,10 +2870,12 @@
         'i18n-sc-tab-award': '🏆 コンテスト受賞作',
         'i18n-sc-tab-new': '🎬 新作シリーズ',
         'i18n-sc-tab-series': '🍿 全話一挙',
+        'i18n-sc-eyebrow-award': '🏆 広告・ブランドフィルム',
+        'i18n-sc-eyebrow-drama': '📺 オリジナルドラマ',
         'i18n-hero-eyebrow': 'SHOWREEL 2026 · SEOUL',
         'i18n-hero-title': '技術が当たり前の時代、<br/>演出こそが企画です。',
         'i18n-hero-sub': '商業AI映像プロダクション <strong>SYNTH LAYERED</strong>、オリジナル・シネマレーベル <strong>Layered Pictures</strong>。ブランドフィルムからオリジナルドラマ、バーチャル俳優<strong>ユン・ソハ</strong>まで一貫して演出します。',
-        'i18n-hero-cta1': '🏆 コンテスト受賞作を見る',
+        'i18n-hero-cta1': '🎬 広告・ドラマ代表作を見る',
         'i18n-hero-cta2': '代表作をすべて見る',
         'i18n-hero-scroll': 'スクロール',
         'i18n-channels-label': '<span>🌟</span> 公式チャンネル一覧',
@@ -2877,9 +3029,9 @@
           desc: '황태자의 신용을 동결하고 가짜 성녀의 티아라를 제국 관보에 올린 여인 — 〈폭군의 처형식 D-30〉 1화 Part 1~3을 한 편으로 이은 Chapter 1 몰아보기(17분 32초). 같은 세계관의 〈성수동 302호〉도 EP.01부터 최신 EP.05까지 다섯 편 모두 공개 중입니다.',
           actions: [
             { label: '📺 폭군의 처형식 D-30 · Chapter 1 몰아보기', right: '17:32 ↗', href: 'https://www.youtube.com/watch?v=RY0kXog-YR4', featured: true },
-            { label: '📺 폭군의 처형식 D-30 · 1화 Part 3', right: '2:48 ↗', href: 'https://www.youtube.com/watch?v=uB380ukpqTY' },
             { label: '📺 폭군의 처형식 D-30 · 1화 Part 1', right: '7:44 ↗', href: 'https://www.youtube.com/watch?v=XC-M0Uw-hfw' },
             { label: '📺 폭군의 처형식 D-30 · 1화 Part 2', right: '7:01 ↗', href: 'https://www.youtube.com/watch?v=SE1OfdLGQJs' },
+            { label: '📺 폭군의 처형식 D-30 · 1화 Part 3', right: '2:48 ↗', href: 'https://www.youtube.com/watch?v=uB380ukpqTY' },
             { label: '🎬 EP.05 정전된 밤, 안경 벗은 극T가 숨겨온 ‘월세 45만 원’의 진짜 비밀', right: '4:47 ↗', href: 'https://www.youtube.com/watch?v=frhBb_gpGr8' },
             { label: '🎬 EP.04 아무도 나쁘지 않아 더 먹먹한 날', right: '2:57 ↗', href: 'https://www.youtube.com/watch?v=V7BH6YyPNQU' },
             { label: '🎬 EP.03 택배 7상자 속 48만 원 의료기기?!', right: '1:55 ↗', href: 'https://www.youtube.com/watch?v=-EbmjjsRJRg' },
@@ -2928,9 +3080,9 @@
           desc: 'The woman who froze the crown prince’s credit and put a false saint’s tiara in the imperial gazette — Ep.1 Part 1–3 of <D-30 to the Tyrant’s Execution> stitched into one 17m 32s cut, Chapter 1 Full. All five episodes of the same-world series <Seongsu-dong 302> are out too, from EP.01 to EP.05.',
           actions: [
             { label: '📺 D-30 to the Tyrant’s Execution · Chapter 1 Full', right: '17:32 ↗', href: 'https://www.youtube.com/watch?v=RY0kXog-YR4', featured: true },
-            { label: '📺 D-30 to the Tyrant’s Execution · Ep.1 Part 3', right: '2:48 ↗', href: 'https://www.youtube.com/watch?v=uB380ukpqTY' },
             { label: '📺 D-30 to the Tyrant’s Execution · Ep.1 Part 1', right: '7:44 ↗', href: 'https://www.youtube.com/watch?v=XC-M0Uw-hfw' },
             { label: '📺 D-30 to the Tyrant’s Execution · Ep.1 Part 2', right: '7:01 ↗', href: 'https://www.youtube.com/watch?v=SE1OfdLGQJs' },
+            { label: '📺 D-30 to the Tyrant’s Execution · Ep.1 Part 3', right: '2:48 ↗', href: 'https://www.youtube.com/watch?v=uB380ukpqTY' },
             { label: '🎬 EP.05 The Night the Power Went Out — the ₩450,000 Rent Secret Behind a Cold-Blooded “T”’s Glasses', right: '4:47 ↗', href: 'https://www.youtube.com/watch?v=frhBb_gpGr8' },
             { label: '🎬 EP.04 No One Was Wrong, and That Made It Worse', right: '2:57 ↗', href: 'https://www.youtube.com/watch?v=V7BH6YyPNQU' },
             { label: '🎬 EP.03 A ₩480,000 Medical Device in Seven Parcels?!', right: '1:55 ↗', href: 'https://www.youtube.com/watch?v=-EbmjjsRJRg' },
@@ -2979,9 +3131,9 @@
           desc: '皇太子の信用を凍結し、偽の聖女のティアラを帝国官報に載せた女 — 〈暴君の処刑式 D-30〉第1話 Part 1~3を一本にまとめた Chapter 1 一挙公開(17分32秒)。同じ世界観の〈ソンスドン302号〉もEP.01から最新EP.05まで全5話公開中です。',
           actions: [
             { label: '📺 暴君の処刑式 D-30・Chapter 1 一挙公開', right: '17:32 ↗', href: 'https://www.youtube.com/watch?v=RY0kXog-YR4', featured: true },
-            { label: '📺 暴君の処刑式 D-30・第1話 Part 3', right: '2:48 ↗', href: 'https://www.youtube.com/watch?v=uB380ukpqTY' },
             { label: '📺 暴君の処刑式 D-30・第1話 Part 1', right: '7:44 ↗', href: 'https://www.youtube.com/watch?v=XC-M0Uw-hfw' },
             { label: '📺 暴君の処刑式 D-30・第1話 Part 2', right: '7:01 ↗', href: 'https://www.youtube.com/watch?v=SE1OfdLGQJs' },
+            { label: '📺 暴君の処刑式 D-30・第1話 Part 3', right: '2:48 ↗', href: 'https://www.youtube.com/watch?v=uB380ukpqTY' },
             { label: '🎬 EP.05 停電の夜、眼鏡を外した極Tが隠していた「家賃45万ウォン」の本当の秘密', right: '4:47 ↗', href: 'https://www.youtube.com/watch?v=frhBb_gpGr8' },
             { label: '🎬 EP.04 誰も悪くないから、余計に胸が詰まる日', right: '2:57 ↗', href: 'https://www.youtube.com/watch?v=V7BH6YyPNQU' },
             { label: '🎬 EP.03 宅配7箱に入った48万ウォンの医療機器?!', right: '1:55 ↗', href: 'https://www.youtube.com/watch?v=-EbmjjsRJRg' },
@@ -3007,47 +3159,67 @@
       }
     };
 
-    let currentShowcase = 'award';
+    let currentShowcase = 'new';
 
-    function renderShowcase(slide) {
-      if (slide === 'award' || slide === 'new' || slide === 'series') currentShowcase = slide;
-      const lang = localStorage.getItem('sl_lang') || 'kr';
-      const pack = showcaseData[lang] || showcaseData.kr;
-      const data = pack[currentShowcase] || pack.new;
-
-      const videoEl = document.getElementById('showcaseVideo');
+    // Paint one showcase column (player, header, copy, action list) from a language pack.
+    function paintShowcasePanel(panel, data) {
+      if (!panel || !data) return;
+      const videoEl = panel.querySelector('.js-sc-video');
       if (videoEl) {
         videoEl.href = 'https://www.youtube.com/watch?v=' + data.video;
         videoEl.style.backgroundImage = "url('https://i.ytimg.com/vi/" + data.video + "/maxresdefault.jpg')";
       }
-      const hintEl = document.getElementById('showcaseHint');
+      const hintEl = panel.querySelector('.js-sc-hint');
       if (hintEl) hintEl.textContent = data.hint;
-      const iconEl = document.getElementById('showcaseIcon');
+      const iconEl = panel.querySelector('.js-sc-icon');
       if (iconEl && data.icon) iconEl.textContent = data.icon;
-      const headerEl = document.getElementById('showcaseHeader');
+      const headerEl = panel.querySelector('.js-sc-header');
       if (headerEl) headerEl.textContent = data.header;
-      const liveEl = document.getElementById('showcaseLive');
+      const liveEl = panel.querySelector('.js-sc-live');
       if (liveEl) liveEl.innerHTML = '<span>●</span> ' + data.live;
-      const titleEl = document.getElementById('showcaseTitle');
+      const titleEl = panel.querySelector('.js-sc-title');
       if (titleEl) titleEl.innerHTML = data.title;
-      const descEl = document.getElementById('showcaseDesc');
+      const descEl = panel.querySelector('.js-sc-desc');
       if (descEl) descEl.textContent = data.desc;
-      const actionsEl = document.getElementById('showcaseActions');
+      const actionsEl = panel.querySelector('.js-sc-actions');
       if (actionsEl) {
         actionsEl.innerHTML = data.actions.map(function (a) {
           return '<a href="' + a.href + '" target="_blank" rel="noopener" class="showcase-action-btn' +
             (a.featured ? ' btn-featured' : '') + '">' +
             '<span>' + a.label + '</span><span>' + a.right + '</span></a>';
         }).join('');
+        actionsEl.scrollTop = 0;
       }
+    }
+
+    // The drama column holds nine episodes, so its list scrolls inside the column.
+    // Flag the overflow so the fade edge and keyboard access only appear when needed.
+    function syncShowcaseOverflow() {
+      document.querySelectorAll('.showcase-action-grid').forEach(function (el) {
+        const scrollable = el.scrollHeight > el.clientHeight + 2;
+        el.classList.toggle('is-scrollable', scrollable);
+        if (scrollable) el.setAttribute('tabindex', '0');
+        else el.removeAttribute('tabindex');
+      });
+    }
+
+    function renderShowcase(slide) {
+      if (slide === 'new' || slide === 'series') currentShowcase = slide;
+      const lang = localStorage.getItem('sl_lang') || 'kr';
+      const pack = showcaseData[lang] || showcaseData.kr;
+      paintShowcasePanel(document.getElementById('scPanelAward'), pack.award);
+      paintShowcasePanel(document.getElementById('scPanelDrama'), pack[currentShowcase] || pack.new);
       document.querySelectorAll('.showcase-tab').forEach(function (btn) {
         btn.classList.toggle('active', btn.dataset.slide === currentShowcase);
       });
+      syncShowcaseOverflow();
     }
 
     function setShowcase(slide) {
       renderShowcase(slide);
     }
+
+    window.addEventListener('resize', syncShowcaseOverflow);
 
     // Language Switcher Function
     function setLanguage(lang) {
