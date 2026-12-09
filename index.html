@@ -1617,7 +1617,7 @@
       }
       /* The drama side carries nine episodes, so its list becomes a compact
          scroll pane — both columns then end at almost the same height. */
-      .showcase-panel--drama .showcase-action-grid {
+      .showcase-panel--drama.is-long-list .showcase-action-grid {
         max-height: 152px;
         overflow-y: auto;
         overscroll-behavior: contain;
@@ -2170,7 +2170,7 @@
         </section>
 
         <!-- RIGHT COLUMN — Original drama (new series ↔ full series) -->
-        <section class="showcase-panel showcase-panel--drama" id="scPanelDrama">
+        <section class="showcase-panel showcase-panel--drama is-long-list" id="scPanelDrama">
           <div class="showcase-panel-head">
             <span class="showcase-eyebrow" id="i18n-sc-eyebrow-drama">📺 오리지널 드라마</span>
             <div class="showcase-switch">
@@ -3207,8 +3207,14 @@
       if (slide === 'new' || slide === 'series') currentShowcase = slide;
       const lang = localStorage.getItem('sl_lang') || 'kr';
       const pack = showcaseData[lang] || showcaseData.kr;
-      paintShowcasePanel(document.getElementById('scPanelAward'), pack.award);
-      paintShowcasePanel(document.getElementById('scPanelDrama'), pack[currentShowcase] || pack.new);
+      const awardPanel = document.getElementById('scPanelAward');
+      const dramaPanel = document.getElementById('scPanelDrama');
+      const dramaData = pack[currentShowcase] || pack.new;
+      paintShowcasePanel(awardPanel, pack.award);
+      paintShowcasePanel(dramaPanel, dramaData);
+      // Only the long episode list is capped so both columns stay level;
+      // the shorter full-series list is shown whole.
+      if (dramaPanel) dramaPanel.classList.toggle('is-long-list', dramaData.actions.length > 6);
       document.querySelectorAll('.showcase-tab').forEach(function (btn) {
         btn.classList.toggle('active', btn.dataset.slide === currentShowcase);
       });
