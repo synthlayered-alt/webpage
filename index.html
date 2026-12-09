@@ -949,6 +949,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding: 10px 14px;
       border-radius: var(--radius-md);
       background: var(--bg-subtle);
@@ -963,6 +964,11 @@
       background: #ffffff;
       border-color: var(--accent-primary);
       transform: translateX(3px);
+    }
+    /* keep the running time and arrow on one line beside a wrapping title */
+    .showcase-action-btn > span:last-child {
+      flex: 0 0 auto;
+      white-space: nowrap;
     }
     .showcase-action-btn.btn-featured {
       background: var(--accent-primary);
@@ -1618,7 +1624,7 @@
       /* The drama side carries nine episodes, so its list becomes a compact
          scroll pane — both columns then end at almost the same height. */
       .showcase-panel--drama.is-long-list .showcase-action-grid {
-        max-height: 152px;
+        max-height: 170px;
         overflow-y: auto;
         overscroll-behavior: contain;
         padding-right: 5px;
